@@ -343,20 +343,50 @@ main { overflow-x: clip; }
 
 .question { position: relative; background: var(--pit); color: var(--ivory); }
 .q-stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; perspective: 1100px; }
-.q-glow { position: absolute; left: 50%; top: 46%; width: 110vmin; height: 110vmin; margin: -55vmin 0 0 -55vmin; border-radius: 50%; background: radial-gradient(closest-side, rgba(201, 138, 104, 0.34), rgba(138, 74, 48, 0.12) 55%, transparent 72%); pointer-events: none; }
+.q-canvas.no-webgl { background: radial-gradient(60% 60% at 50% 46%, rgba(138, 74, 48, 0.22), transparent 70%); }
+.q-glow { position: absolute; left: 50%; top: 44%; width: 120vmin; height: 120vmin; margin: -60vmin 0 0 -60vmin; border-radius: 50%; background: radial-gradient(closest-side, rgba(214, 150, 110, 0.4), rgba(138, 74, 48, 0.14) 55%, transparent 72%); pointer-events: none; }
+.q-flash { position: absolute; left: 50%; top: 46%; width: 90vmax; height: 90vmax; margin: -45vmax 0 0 -45vmax; border-radius: 50%; background: radial-gradient(closest-side, #fff3e2, rgba(240, 190, 150, 0.75) 22%, rgba(201, 138, 104, 0.3) 48%, transparent 70%); mix-blend-mode: screen; pointer-events: none; opacity: 0; }
+.q-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(75% 75% at 50% 48%, transparent 45%, rgba(6, 5, 4, 0.9)); }
 .q-chapter { position: absolute; top: 100px; left: var(--gutter); z-index: 2; }
+.q-count { position: absolute; top: 116px; right: var(--gutter); z-index: 2; width: clamp(90px, 14vw, 200px); height: 2px; background: rgba(244, 236, 223, 0.16); }
+.q-count i { display: block; height: 100%; background: var(--grad-copper); transform-origin: 0 50%; }
 .q-scene { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; font-weight: 400; }
-.q-word { position: absolute; opacity: 0; white-space: nowrap; font-family: var(--display); font-size: clamp(6rem, 27vw, 27rem); line-height: 1; text-transform: uppercase; will-change: transform, opacity; }
-.q-now { display: grid; justify-items: center; gap: 0.5vw; text-align: center; will-change: transform, opacity; }
-.q-now-pre { font-family: var(--display); font-size: clamp(1.5rem, 4.4vw, 4.4rem); letter-spacing: 0.08em; text-transform: uppercase; }
-.q-now em { font-family: var(--serif); font-size: clamp(8.5rem, 31vw, 31rem); line-height: 0.74; letter-spacing: -0.04em; background: var(--grad-copper); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.08em 0.12em; }
+.q-word { position: absolute; display: flex; white-space: nowrap; transform-style: preserve-3d; font-family: var(--display); font-size: clamp(6rem, 29vw, 30rem); line-height: 1; text-transform: uppercase; text-shadow: 0 0 80px rgba(227, 160, 118, 0.35); will-change: transform, opacity; }
+.q-ch { display: block; opacity: 0; will-change: transform, opacity; }
+.q-sp { width: 0.22em; }
+.q-now { display: grid; justify-items: center; gap: 0.5vw; text-align: center; transform-style: preserve-3d; }
+.q-now-pre { font-family: var(--display); font-size: clamp(1.4rem, 3.6vw, 3.6rem); letter-spacing: 0.08em; text-transform: uppercase; }
+.q-now-word { position: relative; display: grid; place-items: center; transform-style: preserve-3d; }
+.q-now em { display: block; font-family: var(--serif); font-size: clamp(8.5rem, 30vw, 30rem); line-height: 0.74; letter-spacing: -0.04em; background: var(--grad-copper); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.08em 0.12em; filter: drop-shadow(0 0 60px rgba(227, 160, 118, 0.35)); }
+
+/* the question, still circling */
+.q-ring { --r: clamp(170px, 34vw, 520px); position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
+.q-ring-spin { position: absolute; transform-style: preserve-3d; transform: rotateZ(-9deg) rotateX(-14deg); animation: q-orbit 26s linear infinite; }
+.q-ring-face { position: absolute; transform-style: preserve-3d; }
+.q-ring-face i { position: absolute; left: -0.5em; top: -0.5em; width: 1em; font-family: var(--display); font-style: normal; font-size: calc(var(--r) * 0.118); line-height: 1; text-align: center; color: var(--ivory); backface-visibility: hidden; transform: rotateY(calc(var(--i) * 6deg)) translateZ(var(--r)); }
+.q-ring-face.is-back i { color: var(--copper); opacity: 0.38; transform: rotateY(calc(var(--i) * -6deg)) translateZ(calc(var(--r) * -1)); }
+@keyframes q-orbit {
+  from { transform: rotateZ(-9deg) rotateX(-14deg) rotateY(0deg); }
+  to { transform: rotateZ(-9deg) rotateX(-14deg) rotateY(-360deg); }
+}
+
 .q-answer { position: absolute; left: 50%; bottom: clamp(36px, 8vh, 88px); z-index: 2; width: min(660px, calc(100% - 2 * var(--gutter))); transform: translateX(-50%); display: grid; justify-items: center; gap: 26px; text-align: center; }
 .q-answer p { font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.15; text-wrap: balance; }
 .q-answer em { color: var(--copper-hi); }
 
+@media (max-width: 900px) {
+  .q-count { top: 104px; }
+  .q-word { font-size: 34vw; }
+  .q-now em { font-size: 44vw; }
+  .q-now-pre { font-size: 6.4vw; }
+  .q-ring { --r: 47vw; }
+  .q-chapter { top: 92px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .q-word { display: none; }
-  .q-now { transform: translateY(-16%) scale(0.78); }
+  .q-word, .q-flash, .q-count { display: none; }
+  .q-now { transform: translateY(-23%) scale(0.72); }
+  .q-ring-spin { animation: none; }
 }
 
 /* ---------- 03 · Rebuilt more than once ---------------------------------- */
