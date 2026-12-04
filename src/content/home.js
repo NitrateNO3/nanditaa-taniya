@@ -1,6 +1,33 @@
 // All home-page copy, pulled from the approved page-copy document.
 // Placeholders ([ADD]/[CONFIRM]) are intentionally NOT shown on the page.
 
+export const EMAIL = 'hello@nanditaspeaks.in'
+export const AMAZON_URL = 'https://www.amazon.in/Silent-Screams-Nandita-Thakur-ebook/dp/B0CFYQCY1N/'
+
+export const navLinks = [
+  { href: '#story', label: 'Her story', id: 'story' },
+  { href: '#themes', label: 'Speaking', id: 'themes' },
+  { href: '#book', label: 'The Book', id: 'book' },
+  { href: '#invite', label: 'Contact', id: 'invite' },
+]
+
+// The three things she is, stated once under the hero.
+export const credentials = [
+  { role: 'Speaker', fact: 'Five signature themes, for women’s events and for teams.' },
+  { role: 'Entrepreneur', fact: 'Two businesses built from scratch.' },
+  { role: 'Author', fact: 'Silent Screams, a memoir.' },
+]
+
+export const earlyLife = ['Married young', 'A mother, early', 'Never finished college', 'Home was the world']
+
+export const rebuilds = [
+  { n: '01', label: 'The marriage', line: 'I separated after eighteen years.' },
+  { n: '02', label: 'My parents', line: 'Both had cancer at once. I lost my father while my mother was still in treatment.' },
+  { n: '03', label: 'Then, me', line: 'I was diagnosed myself — and arranged my own treatment first.' },
+]
+
+export const singingNotes = ['Online music classes', 'Kept teaching through chemo', 'Finding enjoyment again']
+
 export const topics = [
   {
     title: 'Believing in yourself again',
@@ -23,6 +50,47 @@ export const topics = [
     body: 'Singing helped me through treatment. I talk about making room for music, laughter and ordinary pleasures when life is hard.',
   },
 ]
+
+export const takeaways = [
+  {
+    k: '01',
+    t: 'A question to sit with',
+    b: 'Not advice — a question. Which decision could you start making for yourself?',
+  },
+  {
+    k: '02',
+    t: 'A next step that feels doable',
+    b: 'Something manageable to try, not a grand plan you have to live up to.',
+  },
+  {
+    k: '03',
+    t: 'An honest story, not a promise',
+    b: 'Nandita shares her own experience. She isn’t a therapist or adviser, and her talks don’t promise a particular result.',
+  },
+]
+
+export const rooms = [
+  {
+    tag: 'For women',
+    title: 'Women’s communities & events',
+    body: 'Talks for women’s groups, associations and gatherings — for audiences who want an honest story and something real to take away.',
+    who: ['Women’s groups', 'Associations', 'Community events'],
+    cta: 'Talks for women’s events',
+  },
+  {
+    tag: 'For teams',
+    title: 'Companies & teams',
+    body: 'Sessions for teams and middle managers on rebuilding self-belief and keeping a life of your own outside of work.',
+    who: ['Teams', 'Middle managers', 'Company sessions'],
+    cta: 'Sessions for teams',
+  },
+]
+
+export const formats = {
+  tag: 'Formats',
+  title: 'In person & online',
+  body: 'Keynotes, talks and sessions, wherever your audience is.',
+}
 
 export const faqs = [
   {

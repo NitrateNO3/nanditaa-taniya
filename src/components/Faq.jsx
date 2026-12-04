@@ -5,33 +5,33 @@ export default function Faq() {
   const [open, setOpen] = useState(0)
 
   return (
-    <section className="section" id="faq" aria-label="Frequently asked questions">
+    <section className="section faq" id="faq" aria-label="Frequently asked questions">
       <div className="wrap faq-grid">
         <div className="faq-aside reveal">
-          <p className="eyebrow">Good to know</p>
-          <h2 className="section-title" style={{ marginTop: '1rem' }}>
-            Questions organisers <em>ask.</em>
-          </h2>
-          <p className="lede" style={{ marginTop: '1.1rem' }}>
-            A few things people usually want to know before they reach out.
-          </p>
+          <p className="label">Good to know</p>
+          <h2 className="title-1">Questions organisers <em>ask.</em></h2>
+          <p className="faq-lede">A few things people usually want to know before they reach out.</p>
         </div>
 
-        <div className="faq-list reveal d1">
+        <div className="faq-list reveal">
           {faqs.map((f, i) => {
             const isOpen = i === open
             return (
-              <div className={`faq-item${isOpen ? ' open' : ''}`} key={f.q}>
-                <button
-                  className="faq-q"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                >
-                  {f.q}
-                  <span className="faq-icon" aria-hidden="true" />
-                </button>
-                <div className="faq-a">
-                  <div className="inner">{f.a}</div>
+              <div className={`faq-item${isOpen ? ' is-open' : ''}`} key={f.q}>
+                <h3>
+                  <button
+                    className="faq-q"
+                    id={`faq-q-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-a-${i}`}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                  >
+                    <span>{f.q}</span>
+                    <span className="faq-icon" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div className="faq-a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+                  <div className="faq-a-in"><p>{f.a}</p></div>
                 </div>
               </div>
             )

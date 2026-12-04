@@ -1,57 +1,64 @@
-import { Arrow } from './icons.jsx'
+import { credentials } from '../content/home.js'
+import { Button, TextLink } from './ui.jsx'
 
-function Words({ text, start = 0, accent = false }) {
-  return text.split(' ').map((w, i) => (
-    <span className={`w${accent ? ' accent' : ''}`} style={{ '--wi': start + i }} key={i}>
-      <span>{w}</span>
-    </span>
-  ))
-}
-
+// The cover. Type leads; the portrait sits as a framed plate with a caption,
+// and the three things she is run along the foot like a masthead strip.
 export default function Hero() {
   return (
-    <section className="hero2" id="top">
-      <div className="hero2-media" aria-hidden="true">
-        <img src="/img/nandita-hero.jpg" alt="" />
-      </div>
-      <span className="hero2-scrim" aria-hidden="true" />
-      <span className="hero2-aura" aria-hidden="true" />
+    <section className="hero" id="top">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <p className="hero-kicker">
+            Motivational speaker for women <span aria-hidden="true">/</span> Author of <em>Silent Screams</em>
+          </p>
 
-      <div className="hero2-inner">
-        <p className="hero2-eyebrow reveal">
-          <span className="he-rule" aria-hidden="true" />
-          Motivational speaker for women &nbsp;·&nbsp; Author of <em>Silent Screams</em>
-        </p>
+          <h1 className="hero-title">
+            <span className="line"><span>Life after</span></span>
+            <span className="line"><span>a setback can</span></span>
+            <span className="line"><span>still be <em>your own.</em></span></span>
+          </h1>
 
-        <h1 className="hero2-title words">
-          <Words text="Life after a setback" />
-          <br />
-          <Words text="can still be" start={4} />
-          <Words text="your own." start={7} accent />
-        </h1>
-
-        <p className="hero2-sub reveal d2">
-          Honest keynotes that help women rebuild self-belief, independence and a life
-          of their own — after life hasn&rsquo;t gone to plan.
-        </p>
-
-        <div className="hero2-cta reveal d3">
-          <a className="hero2-btn" href="#invite" data-cursor="Invite">Invite her to speak <Arrow /></a>
-          <a className="hero2-ghost" href="#story" data-cursor="Story">Hear her story</a>
+          <div className="hero-foot">
+            <p className="hero-sub">
+              Honest keynotes that help women rebuild self-belief, independence and a life
+              of their own — after life hasn&rsquo;t gone to plan.
+            </p>
+            <div className="hero-cta">
+              <Button href="#invite">Invite her to speak</Button>
+              <TextLink href="#story">Hear her story</TextLink>
+            </div>
+          </div>
         </div>
 
-        <div className="hero2-explore reveal d3">
-          <span className="he-label">Explore</span>
-          <a href="#story">Her story</a>
-          <a href="#themes">What she speaks about</a>
-          <a href="#book"><em>Silent Screams</em></a>
-        </div>
+        <figure className="hero-plate">
+          <div className="hero-frame">
+            <img
+              src="/img/nandita-portrait-1200.webp"
+              srcSet="/img/nandita-portrait-720.webp 720w, /img/nandita-portrait-1200.webp 1200w"
+              sizes="(max-width: 900px) 78vw, 36vw"
+              width="1200"
+              height="1500"
+              alt="Portrait of Nandita Thakur"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption className="hero-caption">
+            <span>Nandita Thakur</span>
+            <span>Speaker &middot; Entrepreneur &middot; Author</span>
+          </figcaption>
+        </figure>
       </div>
 
-      <a className="hero2-scroll" href="#offer" aria-label="Scroll to explore">
-        <span>Scroll</span>
-        <span className="hero2-scroll-line" aria-hidden="true" />
-      </a>
+      <div className="wrap">
+        <dl className="masthead">
+          {credentials.map((c) => (
+            <div className="masthead-item" key={c.role}>
+              <dt>{c.role}</dt>
+              <dd>{c.fact}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   )
 }

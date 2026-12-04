@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Design tokens — Nandita Thakur
+   Direction: "the printed memoir". Paper, ink and one copper drawn from her
+   logo. Sharp corners, hairline rules, a literary serif and a quiet sans.
+   ========================================================================== */
+
+:root {
+  /* Colour — raw palette */
+  --paper: #f4efe6;        /* page */
+  --bone: #eae2d3;         /* alternate surface */
+  --ink: #1a1613;          /* text, dark spreads */
+  --ink-soft: #5f554c;     /* secondary text on paper (6.4:1) */
+  --copper: #b67a60;       /* brand copper — rules, marks, large type only */
+  --copper-deep: #8a4a30;  /* copper for text on paper (6.1:1) */
+  --copper-light: #e0b49b; /* copper for text on ink / oxblood */
+  --oxblood: #6a3423;      /* the single colour block (the book) */
+
+  /* Colour — semantic, re-pointed per surface (see "Surfaces" in base.css) */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--ink-soft);
+  --accent: var(--copper-deep);
+  --rule: rgba(26, 22, 19, 0.16);
+  --rule-strong: rgba(26, 22, 19, 0.85);
+
+  /* Type families */
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale (fluid) */
+  --fs-hero: clamp(3rem, 6.5vw, 6.6rem);
+  --fs-mega: clamp(4.4rem, 15.5vw, 15.5rem);
+  --fs-display: clamp(2.5rem, 5.4vw, 5rem);
+  --fs-title-1: clamp(2.1rem, 3.6vw, 3.25rem);
+  --fs-title-2: clamp(1.6rem, 2.5vw, 2.25rem);
+  --fs-title-3: clamp(1.3rem, 1.7vw, 1.55rem);
+  --fs-lead: clamp(1.2rem, 1.55vw, 1.42rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.72rem;
+
+  /* Spacing — 4px base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --section-y: clamp(88px, 11vw, 168px);
+
+  /* Layout */
+  --container: 1320px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --col-gap: clamp(16px, 2vw, 32px);
+  --header-h: 76px;
+
+  /* Shape: no rounding anywhere. Hairlines do the separating. */
+  --radius: 0;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 180ms;
+  --t-med: 320ms;
+  --t-slow: 900ms;
+}
+
+@media (max-width: 600px) {
+  :root { --header-h: 64px; }
+}

@@ -1,48 +1,35 @@
-import useMotion from './hooks/useMotion.js'
-import BackgroundCanvas from './components/BackgroundCanvas.jsx'
-import CursorFX from './components/CursorFX.jsx'
+import useReveal from './hooks/useReveal.js'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import Bento from './components/Bento.jsx'
-import Stats from './components/Stats.jsx'
-import Whisper from './components/Whisper.jsx'
+import Story from './components/Story.jsx'
 import TheQuestion from './components/TheQuestion.jsx'
 import Rebuildings from './components/Rebuildings.jsx'
 import Singing from './components/Singing.jsx'
 import Themes from './components/Themes.jsx'
-import Takeaways from './components/Takeaways.jsx'
+import Rooms from './components/Rooms.jsx'
 import Book from './components/Book.jsx'
-import Gallery from './components/Gallery.jsx'
 import Faq from './components/Faq.jsx'
 import Invite from './components/Invite.jsx'
 import Footer from './components/Footer.jsx'
 import StickyCTA from './components/StickyCTA.jsx'
 
+// The page reads as one long-form feature: a cover (Hero), six numbered
+// chapters of her story and work, then the practical pages for organisers.
 export default function App() {
-  useMotion()
+  useReveal()
   return (
     <>
-      <div className="curtain" aria-hidden="true">
-        <span className="curtain-sign">
-          <span className="curtain-sign-ink">Nandita Thakur</span>
-          <span className="curtain-sign-rule" />
-        </span>
-      </div>
-      <BackgroundCanvas />
-      <CursorFX />
+      <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
-        <Bento />
-        <Stats />
-        <Whisper />
+        <Story />
         <TheQuestion />
         <Rebuildings />
         <Singing />
         <Themes />
-        <Takeaways />
+        <Rooms />
         <Book />
-        <Gallery />
         <Faq />
         <Invite />
       </main>
