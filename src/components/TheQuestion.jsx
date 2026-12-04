@@ -18,7 +18,7 @@ function Ring({ back = false }) {
   )
 }
 
-// Chapter 02. The page stops, the dark starts to move, and the question comes
+// Chapter 02. As the section arrives the dark starts to move, and the question comes
 // at you letter by letter — faster each time — until "now?" lands and the
 // question keeps circling it.
 export default function TheQuestion() {
@@ -35,10 +35,12 @@ export default function TheQuestion() {
       const setWarp = () => { canvas.__warp = warp.v }
       setWarp()
 
+      // plays once, on its own clock, when the section arrives — no pinning,
+      // nothing tied to scroll position
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: el, start: 'top top', end: '+=320%', pin: '.q-stage', scrub: 0.7 },
-      })
+        scrollTrigger: { trigger: el, start: 'top 40%', once: true },
+      }).timeScale(1.7)
 
       gsap.set('.q-ch', { z: -2400, opacity: 0, rotationY: (i) => (i % 2 ? 70 : -70), rotationX: (i) => (i % 3 ? -40 : 50) })
       gsap.set('.q-now-pre', { autoAlpha: 0, y: 30 })

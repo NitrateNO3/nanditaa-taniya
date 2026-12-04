@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
-import { credentials } from '../content/home.js'
 import { gsap, prefersReducedMotion, asset } from '../lib/motion.js'
 import useTilt from '../hooks/useTilt.js'
 import Canvas3D from './Canvas3D.jsx'
-import { Button, Seal, Split } from './ui.jsx'
+import { Button, Split } from './ui.jsx'
 
 const loadScene = () => import('../lib/ribbonScene.js')
 const TITLE = ['Life after', 'a setback can', 'still be _your own._']
@@ -26,7 +25,7 @@ export default function Hero({ ready }) {
       if (!ready) return
 
       gsap.timeline({ defaults: { ease: 'power4.out' } })
-        .to('.hero-canvas', { autoAlpha: 1, duration: 2 }, 0)
+        .to('.hero-canvas', { autoAlpha: 0.7, duration: 2 }, 0)
         .to(words, { yPercent: 0, rotationX: 0, opacity: 1, duration: 1.3, stagger: 0.06 }, 0.05)
         .to('.hero-frame', { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)', duration: 1.5, ease: 'power3.inOut' }, 0.15)
         .to('.hero-frame img', { scale: 1, duration: 2.1, ease: 'power3.out' }, 0.15)
@@ -49,7 +48,7 @@ export default function Hero({ ready }) {
       <div className="wrap hero-grid">
         <p className="hero-kicker" data-hero>
           <span className="dot" aria-hidden="true" />
-          Motivational speaker for women <i aria-hidden="true">&mdash;</i> Author of <em>Silent Screams</em>
+          Motivational speaker for women
         </p>
 
         <h1 className="hero-title" aria-label="Life after a setback can still be your own.">
@@ -75,9 +74,7 @@ export default function Hero({ ready }) {
             </div>
             <figcaption className="hero-caption" data-hero>
               <strong>Nandita Thakur</strong>
-              <span>Speaker &middot; Entrepreneur &middot; Author</span>
             </figcaption>
-            <Seal href="#invite" className="hero-seal" />
           </div>
         </figure>
 
@@ -93,16 +90,6 @@ export default function Hero({ ready }) {
         </div>
       </div>
 
-      <div className="wrap">
-        <dl className="credits" data-hero>
-          {credentials.map((c) => (
-            <div className="credit" key={c.role}>
-              <dt>{c.role}</dt>
-              <dd>{c.fact}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   )
 }

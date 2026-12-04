@@ -256,19 +256,19 @@ main { overflow-x: clip; }
 /* ---------- Hero ---------------------------------------------------------- */
 
 .hero { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding-top: 104px; background: var(--stage); overflow: clip; isolation: isolate; }
-.hero-canvas { z-index: -1; }
+.hero-canvas { z-index: -1; -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.3) 38%, #000 72%); mask-image: linear-gradient(100deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.3) 38%, #000 72%); }
 .hero-canvas.no-webgl { background: radial-gradient(70% 50% at 60% 50%, rgba(201, 138, 104, 0.3), transparent 70%); }
 .hero-spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(46% 62% at 80% 34%, rgba(214, 150, 110, 0.26), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(138, 74, 48, 0.28), transparent 70%); }
 .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 30%; z-index: -1; background: linear-gradient(transparent, var(--stage)); pointer-events: none; }
 
-.hero-grid { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--col-gap); row-gap: clamp(20px, 2.4vw, 36px); padding-bottom: clamp(28px, 3vw, 44px); container-type: inline-size; }
+.hero-grid { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1.1fr 1fr; column-gap: var(--col-gap); row-gap: clamp(28px, 3.4vw, 52px); padding-bottom: clamp(56px, 7vw, 104px); container-type: inline-size; }
 
 .hero-kicker { grid-column: 1 / -1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 .hero-kicker i { font-style: normal; color: var(--copper); }
 .hero-kicker em { font-style: normal; color: var(--copper-hi); }
 .hero-kicker .dot { margin-right: 2px; }
 
-.hero-title { grid-column: 1 / 10; grid-row: 2; align-self: center; position: relative; z-index: 3; font-size: clamp(3.8rem, min(7.7cqw, 15.4vh), 10.5rem); line-height: 0.9; }
+.hero-title { grid-column: 1 / 9; grid-row: 2; align-self: end; position: relative; z-index: 3; font-size: clamp(3.6rem, min(7cqw, 14vh), 9.5rem); line-height: 0.92; }
 .hero-title .hl { display: block; white-space: nowrap; }
 
 .hero-plate { grid-column: 9 / 13; grid-row: 1 / 4; align-self: center; justify-self: end; position: relative; z-index: 2; width: 100%; max-width: min(430px, calc((100svh - 300px) * 0.74)); min-width: 260px; }
@@ -282,12 +282,13 @@ main { overflow-x: clip; }
 .hero-caption span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--copper-hi); }
 .hero-seal { position: absolute; left: -62px; top: 5%; transform: translateZ(70px); }
 
-.hero-foot { grid-column: 1 / 9; grid-row: 3; position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: end; gap: 24px 56px; }
+.hero-foot { grid-column: 1 / 8; grid-row: 3; align-self: start; position: relative; z-index: 3; display: grid; gap: 32px; justify-items: start; }
 .hero-sub { max-width: 40ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--muted); }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
 
-.credits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.credit { display: flex; align-items: baseline; gap: 16px; padding: 20px 0 26px; }
+.credits-band { background: var(--stage); border-bottom: 1px solid var(--line); }
+.credits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.credit { display: flex; align-items: baseline; gap: 16px; padding: 34px 0; }
 .credit + .credit { padding-left: var(--col-gap); border-left: 1px solid var(--line); }
 .credit dt { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--copper-hi); }
 .credit dd { font-size: 0.95rem; color: var(--muted); }

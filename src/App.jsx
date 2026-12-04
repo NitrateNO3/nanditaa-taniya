@@ -5,6 +5,7 @@ import { prefersReducedMotion } from './lib/motion.js'
 import Preloader from './components/Preloader.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import Credits from './components/Credits.jsx'
 import Story from './components/Story.jsx'
 import TheQuestion from './components/TheQuestion.jsx'
 import Rebuildings from './components/Rebuildings.jsx'
@@ -35,6 +36,7 @@ export default function App() {
       <main id="main">
         <Hero ready={ready} />
         <Marquee className="band" items={topics.map((t) => t.title)} />
+        <Credits />
         <Story />
         <TheQuestion />
         <Rebuildings />
