@@ -1,11 +1,10 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import '@fontsource-variable/newsreader/opsz.css'
-import '@fontsource-variable/newsreader/opsz-italic.css'
-import '@fontsource-variable/hanken-grotesk/wght.css'
-import './styles/tokens.css'
-import './styles/base.css'
-import './styles/sections.css'
+import '@fontsource/anton/latin-400.css'
+import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+import '@fontsource-variable/manrope/wght.css'
+import './styles/site.css'
 import App from './App.jsx'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

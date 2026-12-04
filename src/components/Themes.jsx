@@ -1,45 +1,111 @@
-import { topics, takeaways } from '../content/home.js'
-import { Chapter, TextLink } from './ui.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { topics } from '../content/home.js'
+import { prefersReducedMotion } from '../lib/motion.js'
+import { Arrow, Button, Chapter, Split } from './ui.jsx'
 
+const N = topics.length
+const STEP = 360 / N
 const pad = (n) => String(n).padStart(2, '0')
 
-// Chapter 05: the five themes as an index (all readable at once — no tabs),
-// followed by what an audience leaves with.
+// Chapter 05. The five themes stand on a turning 3D carousel: drag it,
+// use the arrows or the arrow keys, or pick a theme from the list.
 export default function Themes() {
+  const [idx, setIdx] = useState(0) // unbounded, so the ring never rewinds
+  const [auto, setAuto] = useState(true)
+  const stage = useRef(null)
+  const drag = useRef(null)
+  const active = ((idx % N) + N) % N
+
+  const go = (d) => { setAuto(false); setIdx((i) => i + d) }
+  const goTo = (target) => {
+    setAuto(false)
+    setIdx((i) => {
+      const cur = ((i % N) + N) % N
+      let d = target - cur
+      if (d > N / 2) d -= N
+      if (d < -N / 2) d += N
+      return i + d
+    })
+  }
+
+  // slow auto-turn until the visitor takes over; only while on screen
+  useEffect(() => {
+    if (!auto || prefersReducedMotion()) return
+    let timer
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer)
+      if (e.isIntersecting) timer = setInterval(() => setIdx((i) => i + 1), 3800)
+    }, { threshold: 0.4 })
+    io.observe(stage.current)
+    return () => { clearInterval(timer); io.disconnect() }
+  }, [auto])
+
+  const onDown = (e) => { drag.current = e.clientX }
+  const onUp = (e) => {
+    if (drag.current == null) return
+    const dx = e.clientX - drag.current
+    drag.current = null
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1)
+  }
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1) }
+  }
+
   return (
     <section className="section themes" id="themes">
-      <div className="wrap">
-        <div className="sec-head sec-head-split">
-          <div>
-            <Chapter n="05" className="reveal">What I carry into the room</Chapter>
-            <h2 className="display reveal">Five things I speak <em>about.</em></h2>
-          </div>
-          <TextLink href="#invite" className="reveal">Invite her to speak</TextLink>
+      <div className="wrap themes-grid">
+        <div className="themes-head">
+          <Chapter n="05" data-reveal>What I carry into the room</Chapter>
+          <Split className="mega" text="Five things I speak _about._" />
+
+          <ol className="themes-list" data-reveal>
+            {topics.map((t, i) => (
+              <li key={t.title}>
+                <button className={i === active ? 'is-active' : ''} onClick={() => goTo(i)} aria-pressed={i === active}>
+                  <span>{pad(i + 1)}</span>{t.title}
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <div data-reveal><Button href="#invite" variant="ghost">Invite her to speak</Button></div>
         </div>
 
-        <ol className="index">
-          {topics.map((t, i) => (
-            <li className="index-row reveal" key={t.title}>
-              <span className="index-n" aria-hidden="true">{pad(i + 1)}</span>
-              <h3 className="index-title">{t.title}</h3>
-              <p className="index-body">{t.body}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="takeaways" id="takeaways">
-          <div className="takeaways-head reveal">
-            <p className="label">What the audience leaves with</p>
-            <h3 className="title-2">An honest story — and something <em>real</em> to take away.</h3>
-          </div>
-          <div className="takeaways-grid">
-            {takeaways.map((it) => (
-              <article className="takeaway reveal" key={it.k}>
-                <span className="takeaway-n" aria-hidden="true">{it.k}</span>
-                <h4>{it.t}</h4>
-                <p>{it.b}</p>
+        <div
+          className="ring-stage"
+          ref={stage}
+          tabIndex={0}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Speaking themes"
+          onKeyDown={onKey}
+          onPointerDown={onDown}
+          onPointerUp={onUp}
+          onPointerLeave={onUp}
+          data-reveal
+        >
+          <div className="ring" style={{ '--turn': `${-idx * STEP}deg` }}>
+            {topics.map((t, i) => (
+              <article
+                className={`theme-card${i === active ? ' is-active' : ''}`}
+                key={t.title}
+                style={{ '--a': `${i * STEP}deg` }}
+                aria-hidden={i !== active}
+              >
+                <span className="theme-n" aria-hidden="true">{pad(i + 1)}</span>
+                <p className="label">Theme {pad(i + 1)} / {pad(N)}</p>
+                <h3>{t.title}</h3>
+                <p className="theme-body">{t.body}</p>
               </article>
             ))}
+          </div>
+          <span className="ring-floor" aria-hidden="true" />
+
+          <div className="ring-ctrl">
+            <button className="round" onClick={() => go(-1)} aria-label="Previous theme"><Arrow /></button>
+            <p aria-live="polite"><strong>{pad(active + 1)}</strong> / {pad(N)}</p>
+            <button className="round" onClick={() => go(1)} aria-label="Next theme"><Arrow /></button>
           </div>
         </div>
       </div>

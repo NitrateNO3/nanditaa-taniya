@@ -1,23 +1,24 @@
 import { useState } from 'react'
 import { faqs } from '../content/home.js'
+import { Split } from './ui.jsx'
 
 export default function Faq() {
   const [open, setOpen] = useState(0)
 
   return (
-    <section className="section faq" id="faq" aria-label="Frequently asked questions">
+    <section className="section faq on-paper" id="faq" aria-label="Frequently asked questions">
       <div className="wrap faq-grid">
-        <div className="faq-aside reveal">
-          <p className="label">Good to know</p>
-          <h2 className="title-1">Questions organisers <em>ask.</em></h2>
-          <p className="faq-lede">A few things people usually want to know before they reach out.</p>
+        <div className="faq-aside">
+          <p className="label" data-reveal>Good to know</p>
+          <Split className="mega mega-sm" text="Questions organisers _ask._" />
+          <p className="faq-lede" data-reveal>A few things people usually want to know before they reach out.</p>
         </div>
 
-        <div className="faq-list reveal">
+        <div className="faq-list">
           {faqs.map((f, i) => {
             const isOpen = i === open
             return (
-              <div className={`faq-item${isOpen ? ' is-open' : ''}`} key={f.q}>
+              <div className={`faq-item${isOpen ? ' is-open' : ''}`} key={f.q} data-reveal>
                 <h3>
                   <button
                     className="faq-q"
@@ -26,7 +27,8 @@ export default function Faq() {
                     aria-controls={`faq-a-${i}`}
                     onClick={() => setOpen(isOpen ? -1 : i)}
                   >
-                    <span>{f.q}</span>
+                    <span className="faq-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="faq-t">{f.q}</span>
                     <span className="faq-icon" aria-hidden="true" />
                   </button>
                 </h3>

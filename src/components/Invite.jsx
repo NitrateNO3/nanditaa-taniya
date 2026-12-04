@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { EMAIL } from '../content/home.js'
-import { Button } from './ui.jsx'
+import { Button, Split } from './ui.jsx'
 
 export default function Invite() {
   const [sent, setSent] = useState(false)
@@ -24,39 +24,38 @@ export default function Invite() {
   }
 
   return (
-    <section className="section invite on-ink" id="invite">
+    <section className="section invite" id="invite">
+      <span className="invite-glow" aria-hidden="true" />
       <div className="wrap invite-grid">
         <div className="invite-intro">
-          <p className="label reveal">Let&rsquo;s talk</p>
-          <h2 className="display reveal">Invite Nandita to <em>speak.</em></h2>
-          <p className="lead reveal">
+          <p className="label" data-reveal><span className="dot" aria-hidden="true" /> Let&rsquo;s talk</p>
+          <Split className="mega" text="Invite Nandita to _speak._" />
+          <p className="lead" data-reveal>
             Planning an event for women, or a session for your team? Tell me the date,
             the audience, and what you have in mind. You don&rsquo;t need to book a call first.
           </p>
-          <div className="invite-direct reveal">
+          <div className="invite-direct" data-reveal>
             <p className="label">Or write directly</p>
             <a className="invite-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
-          <p className="invite-where reveal">
+          <p className="invite-where" data-reveal>
             I have spoken at sessions for cancer patients — and I&rsquo;d love to speak at yours.
             <span className="invite-sign">— Nandita</span>
           </p>
         </div>
 
-        <div className="invite-form reveal">
+        <div className="invite-form" data-reveal>
           {sent ? (
             <div className="form-success" role="status">
               <p className="label">Enquiry drafted</p>
-              <h3 className="title-2">Thank you.</h3>
+              <h3>Thank you.</h3>
               <p>Your enquiry is on its way. Nandita will get back to you soon.</p>
-              <button className="textlink" type="button" onClick={() => setSent(false)}>
-                <span>Send another enquiry</span>
-              </button>
+              <button className="ghostlink" type="button" onClick={() => setSent(false)}>Send another enquiry</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
               <div className="form-head">
-                <h3 className="title-3">Send an enquiry</h3>
+                <h3>Send an enquiry</h3>
                 <p>No need to book a call first.</p>
               </div>
               <div className="field-row">
@@ -98,7 +97,7 @@ export default function Invite() {
                 <textarea id="message" name="message" rows="3" />
               </div>
               <div className="form-foot">
-                <Button type="submit" variant="paper">Send enquiry</Button>
+                <Button type="submit">Send enquiry</Button>
                 <p className="form-note">I usually reply within a few days.</p>
               </div>
             </form>
