@@ -1,13 +1,27 @@
 import { singingNotes } from '../content/home.js'
-import Canvas3D from './Canvas3D.jsx'
 import { Chapter, Split } from './ui.jsx'
 
-const loadScene = () => import('../lib/waveScene.js')
+// Four voice lines drifting across the section, like a held note.
+const LINES = [
+  { amp: 26, y: 70, period: 600 },
+  { amp: 16, y: 96, period: 400 },
+  { amp: 34, y: 120, period: 800 },
+  { amp: 12, y: 146, period: 300 },
+]
+const wave = ({ amp, y, period }) => {
+  let d = `M0 ${y}`
+  for (let x = 0; x < 4800; x += period) {
+    d += ` q${period / 4} ${-amp} ${period / 2} 0 t${period / 2} 0`
+  }
+  return d
+}
 
 export default function Singing() {
   return (
     <section className="section singing" id="singing" aria-label="I kept singing through chemotherapy">
-      <Canvas3D load={loadScene} className="singing-canvas" />
+      <svg className="singing-waves" viewBox="0 0 2400 220" preserveAspectRatio="none" aria-hidden="true">
+        {LINES.map((l, i) => <path key={i} d={wave(l)} />)}
+      </svg>
 
       <div className="wrap singing-grid">
         <Chapter n="04" data-reveal>Still singing</Chapter>

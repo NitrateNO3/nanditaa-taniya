@@ -113,6 +113,7 @@ export default function createRibbonScene(el) {
     dustGeo,
     new THREE.PointsMaterial({ color: 0xf3cdaa, size: 0.035, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
   )
+  dust.visible = false
   scene.add(dust)
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
