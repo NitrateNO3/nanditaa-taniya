@@ -328,22 +328,39 @@ main { overflow-x: clip; }
 
 /* ---------- 01 · Story (paper) ------------------------------------------- */
 
-.story { overflow: clip; padding-bottom: clamp(56px, 6vw, 96px); margin-top: -2vw; padding-top: calc(var(--section-y) + 2vw); }
-.story-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: clamp(24px, 2.6vw, 40px); align-items: center; }
-.story-head { grid-column: 1 / -1; display: grid; gap: 28px; }
-.story-head .mega { max-width: 9.5em; }
-.story-body { grid-column: 1 / 8; font-family: var(--serif); font-size: clamp(1.67rem, 2.52vw, 2.45rem); line-height: 1.12; letter-spacing: -0.012em; }
+.story { overflow: clip; margin-top: -2vw; padding-top: calc(var(--section-y) + 2vw); padding-bottom: clamp(48px, 5vw, 80px); }
+.story-top { display: flex; align-items: center; gap: 20px; }
+.story-rule { flex: 1; height: 1px; background: var(--line); }
+.story-count { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); }
 
-.edges { grid-column: 9 / 13; display: grid; gap: 10px; }
-.edges li { display: flex; align-items: baseline; gap: 16px; padding: 16px 20px; border-radius: var(--r-md); background: rgba(129, 103, 57, 0.08); border: 1px solid rgba(129, 103, 57, 0.2); font-family: var(--serif); font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.1; }
-.edges span { font-family: var(--sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--copper-deep); }
+/* the statement sits inside four corner marks — a world with edges */
+.story-frame { --c: var(--copper-deep); --len: 26px; position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: clamp(32px, 5vw, 80px); row-gap: 28px; margin-top: clamp(28px, 3vw, 44px); padding: clamp(28px, 4vw, 60px);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--len) 1px, linear-gradient(var(--c), var(--c)) 0 0 / 1px var(--len),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--len) 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px var(--len),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--len) 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px var(--len),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--len) 1px, linear-gradient(var(--c), var(--c)) 100% 100% / 1px var(--len);
+  background-repeat: no-repeat; }
+.story-title { max-width: 8.5em; }
+.story-copy { display: grid; gap: 16px; padding-left: clamp(20px, 2.4vw, 36px); border-left: 1px solid var(--copper); }
+.story-lead { font-family: var(--serif); font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1.14; letter-spacing: -0.01em; }
+.story-copy p:not(.story-lead) { max-width: 38ch; font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); }
 
-.story-turn { margin-top: clamp(56px, 7vw, 120px); padding-left: var(--gutter); white-space: nowrap; font-family: var(--serif); font-style: italic; font-size: clamp(2.29rem, 5.33vw, 5.76rem); line-height: 1.1; letter-spacing: -0.02em; }
-.story-turn span { background: var(--em-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.2em; }
+.edges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(28px, 3.4vw, 52px); }
+.edges li { position: relative; display: grid; align-content: space-between; gap: clamp(36px, 4.6vw, 72px); padding: clamp(18px, 1.8vw, 26px); border-radius: var(--r-md); background: #fbf8f2; border: 1px solid rgba(16, 22, 33, 0.1); box-shadow: 0 18px 40px -30px rgba(16, 22, 33, 0.35); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s; }
+.edges li::before { content: ''; position: absolute; left: clamp(18px, 1.8vw, 26px); right: clamp(18px, 1.8vw, 26px); top: 0; height: 2px; background: var(--grad-copper-ink); transform: scaleX(0.18); transform-origin: 0 50%; transition: transform 0.6s var(--ease); }
+.edges li:hover { transform: translateY(-6px); border-color: rgba(129, 103, 57, 0.4); box-shadow: 0 28px 50px -30px rgba(16, 22, 33, 0.5); }
+.edges li:hover::before { transform: scaleX(1); }
+.edge-n { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 3.2vw, 3.2rem); line-height: 1; background: var(--grad-copper-ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.edge-t { font-family: var(--display); font-size: clamp(1.25rem, 1.7vw, 1.65rem); line-height: 1.02; text-transform: uppercase; letter-spacing: 0.01em; }
+
+.story-turn { display: grid; justify-items: center; gap: 22px; margin-top: clamp(48px, 6vw, 88px); text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.9rem, 3.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.015em; color: var(--copper-deep); text-wrap: balance; }
+.story-drop { width: 1px; height: clamp(40px, 5vw, 72px); background: linear-gradient(var(--copper), transparent); }
 
 @media (max-width: 900px) {
-  .story-body, .edges { grid-column: 1 / -1; }
-  .story-turn { white-space: normal; padding-right: var(--gutter); font-size: clamp(2.4rem, 10vw, 4rem); }
+  .story-count { display: none; }
+  .story-frame { grid-template-columns: 1fr; }
+  .edges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- 02 · The question --------------------------------------------- */
