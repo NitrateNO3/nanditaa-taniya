@@ -1,10 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion, asset } from '../lib/motion.js'
 import useTilt from '../hooks/useTilt.js'
-import Canvas3D from './Canvas3D.jsx'
 import { Button, Split } from './ui.jsx'
 
-const loadScene = () => import('../lib/ribbonScene.js')
 const TITLE = ['Life after', 'a setback can', 'still be _your own._']
 
 export default function Hero({ ready }) {
@@ -21,11 +19,11 @@ export default function Hero({ ready }) {
       gsap.set(soft, { y: 30, autoAlpha: 0 })
       gsap.set('.hero-frame', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 0 0)' })
       gsap.set('.hero-frame img', { scale: 1.35 })
-      gsap.set('.hero-canvas', { autoAlpha: 0 })
+      gsap.set('.hero-arch', { autoAlpha: 0, scale: 0.92 })
       if (!ready) return
 
       gsap.timeline({ defaults: { ease: 'power4.out' } })
-        .to('.hero-canvas', { autoAlpha: 0.7, duration: 2 }, 0)
+        .to('.hero-arch', { autoAlpha: 1, scale: 1, duration: 1.6, stagger: 0.15 }, 0.5)
         .to(words, { yPercent: 0, rotationX: 0, opacity: 1, duration: 1.3, stagger: 0.06 }, 0.05)
         .to('.hero-frame', { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)', duration: 1.5, ease: 'power3.inOut' }, 0.15)
         .to('.hero-frame img', { scale: 1, duration: 2.1, ease: 'power3.out' }, 0.15)
@@ -42,7 +40,6 @@ export default function Hero({ ready }) {
 
   return (
     <section className="hero" id="top" ref={root}>
-      <Canvas3D load={loadScene} className="hero-canvas" />
       <span className="hero-spot" aria-hidden="true" />
 
       <div className="wrap hero-grid">
@@ -61,6 +58,8 @@ export default function Hero({ ready }) {
         <figure className="hero-plate">
           <div className="hero-tilt" ref={plate}>
             <span className="hero-halo" aria-hidden="true" />
+            <span className="hero-arch a1" aria-hidden="true" />
+            <span className="hero-arch a2" aria-hidden="true" />
             <div className="hero-frame">
               <img
                 src={asset('img/nandita-stage-1100.webp')}

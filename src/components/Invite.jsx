@@ -26,22 +26,31 @@ export default function Invite() {
   return (
     <section className="section invite" id="invite">
       <span className="invite-glow" aria-hidden="true" />
+      <div className="wrap">
+        <div className="story-top" data-reveal>
+          <p className="label"><span className="dot" aria-hidden="true" /> Let&rsquo;s talk</p>
+          <span className="story-rule" aria-hidden="true" />
+          <span className="story-count" aria-hidden="true">Contact</span>
+        </div>
+      </div>
+
       <div className="wrap invite-grid">
         <div className="invite-intro">
-          <p className="label" data-reveal><span className="dot" aria-hidden="true" /> Let&rsquo;s talk</p>
           <Split className="mega" text="Invite Nandita to _speak._" />
           <p className="lead" data-reveal>
             Planning an event for women, or a session for your team? Tell me the date,
             the audience, and what you have in mind. You don&rsquo;t need to book a call first.
           </p>
-          <div className="invite-direct" data-reveal>
-            <p className="label">Or write directly</p>
-            <a className="invite-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <div className="invite-tiles" data-reveal>
+            <div className="invite-direct">
+              <p className="label">Or write directly</p>
+              <a className="invite-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </div>
+            <p className="invite-where">
+              I have spoken at sessions for cancer patients — and I&rsquo;d love to speak at yours.
+              <span className="invite-sign">— Nandita</span>
+            </p>
           </div>
-          <p className="invite-where" data-reveal>
-            I have spoken at sessions for cancer patients — and I&rsquo;d love to speak at yours.
-            <span className="invite-sign">— Nandita</span>
-          </p>
         </div>
 
         <div className="invite-form" data-reveal>

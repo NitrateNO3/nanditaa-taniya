@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { faqs } from '../content/home.js'
+import { EMAIL, faqs } from '../content/home.js'
 import { Split } from './ui.jsx'
 
 export default function Faq() {
@@ -7,11 +7,22 @@ export default function Faq() {
 
   return (
     <section className="section faq on-paper" id="faq" aria-label="Frequently asked questions">
+      <div className="wrap">
+        <div className="story-top" data-reveal>
+          <p className="label">Good to know</p>
+          <span className="story-rule" aria-hidden="true" />
+          <span className="story-count" aria-hidden="true">{String(faqs.length).padStart(2, '0')} questions</span>
+        </div>
+      </div>
+
       <div className="wrap faq-grid">
         <div className="faq-aside">
-          <p className="label" data-reveal>Good to know</p>
-          <Split className="mega mega-sm" text="Questions organisers _ask._" />
+          <Split className="mega faq-title" text="Questions organisers _ask._" />
           <p className="faq-lede" data-reveal>A few things people usually want to know before they reach out.</p>
+          <div className="faq-more" data-reveal>
+            <p className="label">Something else?</p>
+            <a className="faq-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
         </div>
 
         <div className="faq-list">

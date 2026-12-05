@@ -46,7 +46,7 @@ export default function Preloader({ onDone }) {
         <span className="pre-mark" />
         <p className="pre-name">
           <span className="pre-word">{letters('Nandita')}</span>
-          <span className="pre-word it">{letters('Thakur')}</span>
+          <span className="pre-word">{letters('Thakur')}</span>
         </p>
         <span className="pre-rule" />
         <p className="pre-tag">Speaker &middot; Entrepreneur &middot; Author</p>
