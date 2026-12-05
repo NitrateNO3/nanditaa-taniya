@@ -23,7 +23,7 @@ export default function Book() {
   }, [])
 
   return (
-    <section className="section book" id="book" ref={root}>
+    <section className="section book on-paper" id="book" ref={root}>
       <span className="book-word" aria-hidden="true">Silent Screams</span>
       <div className="wrap book-grid">
         <div className="book-stage">
@@ -60,7 +60,7 @@ export default function Book() {
             <li>On Amazon</li>
           </ul>
           <div data-reveal>
-            <Button href={AMAZON_URL} target="_blank" rel="noopener noreferrer" variant="ivory">Read it on Amazon</Button>
+            <Button href={AMAZON_URL} target="_blank" rel="noopener noreferrer" variant="ink">Read it on Amazon</Button>
           </div>
         </div>
       </div>

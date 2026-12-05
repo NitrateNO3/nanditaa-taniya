@@ -17,8 +17,6 @@ import Book from './components/Book.jsx'
 import Faq from './components/Faq.jsx'
 import Invite from './components/Invite.jsx'
 import Footer from './components/Footer.jsx'
-import { Marquee } from './components/ui.jsx'
-import { topics } from './content/home.js'
 
 // One continuous show: the stage (Hero), six chapters of her story and work,
 // then the practical acts for organisers. Each act has its own staging.
@@ -35,7 +33,6 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero ready={ready} />
-        <Marquee className="band" items={topics.map((t) => t.title)} />
         <Credits />
         <Story />
         <TheQuestion />
