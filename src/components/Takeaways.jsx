@@ -16,7 +16,6 @@ export default function Takeaways() {
         gsap.to(card.querySelector('.stack-in'), {
           scale: 0.9 - (cards.length - 2 - i) * 0.03,
           rotationX: -8,
-          filter: 'brightness(0.78)',
           transformOrigin: '50% 0%',
           ease: 'none',
           scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 25%', scrub: true },

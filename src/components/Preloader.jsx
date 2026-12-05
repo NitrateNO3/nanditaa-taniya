@@ -1,38 +1,57 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/motion.js'
 
-// House lights down: a short count, then the curtain lifts on the stage.
+const letters = (word) => Array.from(word).map((c, i) => <i key={i}>{c}</i>)
+
+// The introduction: her mark, her name written in letter by letter, a fine
+// rule, and the line she stands for — then the page opens like a pair of doors.
 export default function Preloader({ onDone }) {
   const root = useRef(null)
-  const num = useRef(null)
 
   useEffect(() => {
-    const count = { v: 0 }
     document.documentElement.classList.add('is-loading')
-    const tl = gsap.timeline({
-      onComplete: () => {
-        document.documentElement.classList.remove('is-loading')
-        onDone()
-      },
-    })
-    tl.to(count, {
-      v: 100,
-      duration: 1.25,
-      ease: 'power2.inOut',
-      onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(count.v)).padStart(3, '0') },
-    })
-      .to('.pre-name span', { yPercent: -110, duration: 0.55, ease: 'power3.in', stagger: 0.04 }, '-=0.1')
-      .to(root.current, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '-=0.25')
+    const ctx = gsap.context(() => {
+      gsap.set('.pre-mark', { autoAlpha: 0, y: 14, scale: 0.9 })
+      gsap.set('.pre-word i', { yPercent: 115, rotation: 6 })
+      gsap.set('.pre-rule', { scaleX: 0 })
+      gsap.set(['.pre-tag', '.pre-line'], { autoAlpha: 0, y: 12 })
+
+      gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        onComplete: () => {
+          document.documentElement.classList.remove('is-loading')
+          onDone()
+        },
+      })
+        .to('.pre-mark', { autoAlpha: 1, y: 0, scale: 1, duration: 0.7 }, 0.15)
+        .to('.pre-word i', { yPercent: 0, rotation: 0, duration: 0.9, stagger: 0.045, ease: 'power4.out' }, 0.35)
+        .to('.pre-rule', { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, 0.9)
+        .to('.pre-tag', { autoAlpha: 1, y: 0, duration: 0.6 }, 1.25)
+        .to('.pre-line', { autoAlpha: 1, y: 0, duration: 0.7 }, 1.5)
+        .to('.pre-in', { autoAlpha: 0, y: -24, duration: 0.5, ease: 'power2.in' }, 2.85)
+        .to('.pre-panel.top', { yPercent: -101, duration: 1, ease: 'power4.inOut' }, 3.15)
+        .to('.pre-panel.bot', { yPercent: 101, duration: 1, ease: 'power4.inOut' }, 3.15)
+    }, root)
     return () => {
-      tl.kill()
+      ctx.revert()
       document.documentElement.classList.remove('is-loading')
     }
   }, [onDone])
 
   return (
     <div className="preloader" ref={root} aria-hidden="true">
-      <p className="pre-name"><span>Nandita</span> <span>Thakur</span></p>
-      <p className="pre-num" ref={num}>000</p>
+      <span className="pre-panel top" />
+      <span className="pre-panel bot" />
+      <div className="pre-in">
+        <span className="pre-mark" />
+        <p className="pre-name">
+          <span className="pre-word">{letters('Nandita')}</span>
+          <span className="pre-word it">{letters('Thakur')}</span>
+        </p>
+        <span className="pre-rule" />
+        <p className="pre-tag">Speaker &middot; Entrepreneur &middot; Author</p>
+        <p className="pre-line">Life after a setback can still be your own.</p>
+      </div>
     </div>
   )
 }

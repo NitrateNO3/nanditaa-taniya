@@ -52,16 +52,16 @@ void main() {
   float fres = pow(1.0 - max(dot(n, v), 0.0), 2.4);
   float spec = pow(max(dot(reflect(-l, n), v), 0.0), 42.0);
   vec3 col = mix(uA * 0.16, uA, diff);
-  col = mix(col, uB, fres * 0.85) + spec * vec3(1.0, 0.84, 0.66) * 0.9;
+  col = mix(col, uB, fres * 0.85) + spec * vec3(1.0, 0.94, 0.82) * 0.9;
   float ends = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x);
   gl_FragColor = vec4(col, ends * uOpacity);
 }`
 
 const RIBBONS = [
-  { phase: 0.0, amp: 0.95, y: 0.5, z: 0, width: 1.15, a: '#b9714e', b: '#f6cfae', o: 1 },
-  { phase: 2.1, amp: 0.7, y: -0.9, z: -1.6, width: 0.8, a: '#8a4a30', b: '#e7b27e', o: 0.9 },
-  { phase: 4.0, amp: 1.2, y: 1.7, z: -3.2, width: 0.6, a: '#6a3423', b: '#d79a72', o: 0.7 },
-  { phase: 5.4, amp: 0.55, y: -2.1, z: -0.8, width: 0.42, a: '#d9a766', b: '#fff0dc', o: 0.85 },
+  { phase: 0.0, amp: 0.95, y: 0.5, z: 0, width: 1.15, a: '#a8894f', b: '#f1e4c8', o: 1 },
+  { phase: 2.1, amp: 0.7, y: -0.9, z: -1.6, width: 0.8, a: '#7d6336', b: '#d8c08f', o: 0.9 },
+  { phase: 4.0, amp: 1.2, y: 1.7, z: -3.2, width: 0.6, a: '#3b4d6e', b: '#a9b6cf', o: 0.7 },
+  { phase: 5.4, amp: 0.55, y: -2.1, z: -0.8, width: 0.42, a: '#cdb47f', b: '#fbf5e8', o: 0.85 },
 ]
 
 export default function createRibbonScene(el) {

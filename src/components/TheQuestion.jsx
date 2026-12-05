@@ -32,7 +32,7 @@ export default function TheQuestion() {
             I know what it is to look at your life and ask that question.{' '}
             <em>That is why I speak.</em>
           </p>
-          <Button href="#invite" variant="ivory">Invite her to speak</Button>
+          <Button href="#invite">Invite her to speak</Button>
         </div>
       </div>
     </section>
