@@ -5,23 +5,24 @@ import useTilt from '../hooks/useTilt.js'
 import { Chapter, Split } from './ui.jsx'
 
 // Chapter 03, sized to sit on one screen: the statement and its answer side
-// by side, then three slabs that swing in once and tilt toward the pointer.
+// by side, then three slabs that swing into place like stage flats, each a
+// step lower than the last, and tilt toward the pointer once landed.
 export default function Rebuildings() {
   const root = useRef(null)
-  useTilt(root, { selector: '.slab-in', max: 7 })
+  useTilt(root, { selector: '.slab-in', max: 9 })
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.from('.slab', {
-        rotationY: -55,
-        z: -260,
+        rotationY: -78,
+        z: -420,
+        xPercent: -30,
         opacity: 0,
         transformOrigin: '0% 50%',
-        duration: 1.1,
-        stagger: 0.14,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.slabs', start: 'top 82%', once: true },
+        stagger: 0.22,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.slabs', start: 'top 92%', end: 'top 38%', scrub: 0.8 },
       })
     }, root)
     return () => ctx.revert()

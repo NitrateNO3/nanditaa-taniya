@@ -54,9 +54,15 @@ export default function Themes() {
 
   return (
     <section className="section themes" id="themes">
+      <div className="wrap">
+        <div className="story-top" data-reveal>
+          <Chapter n="05">What I carry into the room</Chapter>
+          <span className="story-rule" aria-hidden="true" />
+          <span className="story-count" aria-hidden="true">Chapter five</span>
+        </div>
+      </div>
       <div className="wrap themes-grid">
         <div className="themes-head">
-          <Chapter n="05" data-reveal>What I carry into the room</Chapter>
           <Split className="mega" text="Five things I speak _about._" />
 
           <ol className="themes-list" data-reveal>
