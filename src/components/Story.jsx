@@ -2,8 +2,7 @@ import { earlyLife } from '../content/home.js'
 import { Chapter, Split } from './ui.jsx'
 
 // Chapter 01, on paper. A framed opening statement (the "edges"), her own
-// words beside it, the four facts of her early life as a row of plates, and
-// the line that turns the page.
+// words beside it, and the four facts of her early life as a row of plates.
 export default function Story() {
   return (
     <section className="section story on-paper" id="story">
@@ -35,11 +34,6 @@ export default function Story() {
             </li>
           ))}
         </ul>
-
-        <p className="story-turn" data-reveal>
-          Until, quietly, something in me began to ask &mdash;
-          <span className="story-drop" aria-hidden="true" />
-        </p>
       </div>
     </section>
   )

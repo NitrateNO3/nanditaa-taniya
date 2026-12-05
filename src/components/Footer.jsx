@@ -1,16 +1,26 @@
 import { EMAIL } from '../content/home.js'
 import { asset } from '../lib/motion.js'
-import { Marquee } from './ui.jsx'
+import { Arrow, Button, Split } from './ui.jsx'
 
 export default function Footer() {
   const year = new Date().getFullYear()
   return (
     <footer className="site-footer">
-      <a className="footer-cta" href="#invite" aria-label="Begin the next step — invite Nandita to speak">
-        <Marquee items={['Begin the next step', 'Ready when you are']} />
-      </a>
-
       <div className="wrap">
+        <div className="footer-close">
+          <div className="footer-close-head">
+            <p className="label" data-reveal>Ready when you are</p>
+            <Split className="mega footer-title" text="Begin the next _step._" />
+          </div>
+          <div className="footer-close-act" data-reveal>
+            <p>Invite Nandita to speak at your event &mdash; or simply reach out and say hello.</p>
+            <div className="footer-close-btns">
+              <Button href="#invite">Invite her to speak</Button>
+              <a className="ghostlink" href={`mailto:${EMAIL}`}>Email Nandita</a>
+            </div>
+          </div>
+        </div>
+
         <div className="footer-cols">
           <div className="footer-brand">
             <img src={asset('img/logo-ivory.png')} alt="Nandita Speaks" width="1112" height="792" loading="lazy" />
@@ -18,11 +28,6 @@ export default function Footer() {
               Motivational speaker for women, entrepreneur and author of <i>Silent Screams</i>.
               Speaking about rebuilding self-belief after life&rsquo;s setbacks.
             </p>
-          </div>
-          <div className="footer-say">
-            <p className="label">Ready when you are</p>
-            <p>Invite Nandita to speak at your event &mdash; or simply reach out and say hello.</p>
-            <a className="ghostlink" href={`mailto:${EMAIL}`}>Email Nandita</a>
           </div>
           <nav className="footer-col" aria-label="Explore">
             <h2 className="label">Explore</h2>
@@ -38,15 +43,18 @@ export default function Footer() {
             <a href="#invite">Companies &amp; teams</a>
             <a href={`mailto:${EMAIL}`}>Email enquiry</a>
           </nav>
+          <div className="footer-col footer-write">
+            <h2 className="label">Write</h2>
+            <a className="footer-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <span>nanditaspeaks.in</span>
+          </div>
         </div>
-      </div>
 
-      <p className="footer-name" aria-hidden="true">Nandita Thakur</p>
-
-      <div className="wrap footer-bottom">
-        <span>&copy; {year} Nandita Thakur. All rights reserved.</span>
-        <a href="#top">Back to top ↑</a>
-        <span>nanditaspeaks.in</span>
+        <div className="footer-bottom">
+          <span>&copy; {year} Nandita Thakur. All rights reserved.</span>
+          <span className="footer-sign" aria-hidden="true">Nandita Thakur</span>
+          <a className="footer-top" href="#top">Back to top <span aria-hidden="true"><Arrow /></span></a>
+        </div>
       </div>
     </footer>
   )

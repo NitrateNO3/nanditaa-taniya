@@ -27,6 +27,11 @@ export default function TheQuestion() {
             <span className="story-count" aria-hidden="true">Chapter two</span>
           </div>
 
+          <p className="q-lead" data-reveal>
+            <span aria-hidden="true" />
+            Until, quietly, something in me began to ask &mdash;
+          </p>
+
           <div className="q-body">
             <span className="q-quote" aria-hidden="true">&ldquo;</span>
             <div className="q-title-wrap">
